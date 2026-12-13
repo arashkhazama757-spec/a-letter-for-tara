@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e1a">
+  <title>A little magic, for Tara</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <filter id="paper-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".16"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/></filter>
+    <symbol id="crest" viewBox="0 0 100 120"><path d="M50 8 85 23v39c0 25-35 47-35 47S15 87 15 62V23Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M50 17v80M23 52h54M22 28l28-11 28 11M29 81 70 30M29 30l42 51" fill="none" stroke="currentColor" opacity=".4"/><text x="50" y="72" text-anchor="middle" fill="currentColor" font-family="Georgia,serif" font-size="45">H</text><path d="m30 7 6-5 14 6 14-6 6 5M35 113h30" fill="none" stroke="currentColor"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="m12 0 2.5 9.5L24 12l-9.5 2.5L12 24l-2.5-9.5L0 12l9.5-2.5Z" fill="currentColor"/></symbol>
+  </defs></svg>
+  <div class="atmosphere" aria-hidden="true">
+    <div class="moonlight"></div><div class="arches"><i></i><i></i><i></i></div>
+    <div class="candles"><i style="--x:9%;--y:24%;--d:0s;--s:.75"></i><i style="--x:22%;--y:13%;--d:-2s;--s:.55"></i><i style="--x:79%;--y:18%;--d:-4s;--s:.7"></i><i style="--x:91%;--y:36%;--d:-1s;--s:.9"></i><i style="--x:15%;--y:66%;--d:-3s;--s:.5"></i><i style="--x:85%;--y:72%;--d:-5s;--s:.5"></i></div>
+    <div class="fog fog-one"></div><div class="fog fog-two"></div>
+  </div>
+  <canvas id="magic" aria-hidden="true"></canvas>
+  <header class="masthead"><span class="tiny-star">✦</span><span>Owl post · Special delivery</span><span class="tiny-star">✦</span></header>
+  <button class="sound-toggle" type="button" aria-label="Turn magical sound on" aria-pressed="false" title="Turn magical sound on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path class="sound-waves" d="M15 8c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/><path class="sound-slash" d="m15 9 6 6m0-6-6 6"/></svg></button>
+  <main>
+    <section class="scene letter-scene active" id="arrival" aria-labelledby="arrival-title">
+      <div class="intro"><p class="eyebrow">A little magic has found its way to you</p><h1 id="arrival-title">A letter has arrived<br>for you, <em>Tara.</em></h1><div class="ornament"><span></span>✧<span></span></div></div>
+      <div class="envelope-wrap"><div class="envelope" id="envelope"><div class="envelope-back"></div><div class="envelope-note"><svg aria-hidden="true"><use href="#crest"/></svg></div><div class="envelope-front"></div><div class="envelope-flap"></div><span class="envelope-address">Miss Tara</span><span class="envelope-caption">Wherever a little magic is needed</span><button class="wax-seal" id="open-letter" aria-label="Break the wax seal and open your letter"><svg aria-hidden="true"><use href="#crest"/></svg></button></div></div>
+      <p class="interaction-hint" id="seal-hint">Touch the seal. Let the story begin.</p>
+    </section>
+    <section class="scene invitation-scene" id="invitation" aria-labelledby="letter-title" hidden>
+      <p class="eyebrow scene-label">A letter meant only for you</p>
+      <article class="parchment" id="parchment">
+        <div class="letter-border"></div>
+        <svg class="letter-crest" aria-hidden="true"><use href="#crest"/></svg>
+        <p class="letter-origin">Hogwarts School of Witchcraft & Wizardry</p>
+        <div class="letter-rule"></div>
+        <h2 id="letter-title" tabindex="-1">Dear Tara,</h2>
+        <div class="letter-copy">
+          <p>If an owl has interrupted your perfectly ordinary evening, please forgive the intrusion. It was given very specific instructions: find Tara, deliver this letter, and do not leave without a biscuit.</p>
+          <p>Somewhere beyond the Muggle world, beneath a ceiling full of stars, two names have appeared on the passenger list of the Hogwarts Express. Yours, rather wonderfully, is beside mine.</p>
+          <p>You are hereby invited to return to a world of moving staircases, whispered spells, and a castle that always feels a little like coming home. No entrance exam is required. Only a comfortable seat, a few snacks, and your company.</p>
+          <p>Our departure? The next evening we choose a Harry Potter film, let the opening music begin, and leave the ordinary world outside for a while.</p>
+          <p>I suspect even a Chocolate Frog tastes better when there is someone beside you to catch it. And perhaps the real magic isn't only Hogwarts, but having someone to experience it with.</p>
+          <p>There is a ticket tucked inside this letter. Platform 9¾ is waiting.<br>Shall we see where it takes us?</p>
+        </div>
+        <p class="signature">— Arash</p>
+        <p class="letter-postscript">P.S. If anyone asks, the password is <em>Lumos.</em><br>The snacks, however, are strictly a Muggle responsibility.</p>
+        <div class="letter-bottom">✧</div>
+      </article>
+      <button class="gold-button" id="reveal-ticket">Reveal your ticket <span aria-hidden="true">↗</span></button><p class="small-note">One journey. Two passengers. A little possibility.</p>
+    </section>
+    <section class="scene ticket-scene" id="journey" aria-labelledby="ticket-title" hidden>
+      <p class="eyebrow">Some journeys are better together</p><h2 class="scene-title" id="ticket-title" tabindex="-1">Your next adventure awaits.</h2><div class="ornament"><span></span>✧<span></span></div>
+      <button class="ticket" id="ticket" aria-label="Your Hogwarts Express ticket. Click to discover one last bit of magic."><span class="ticket-main"><span class="ticket-topline">London to a little somewhere magical <span>ONE WAY</span></span><span class="ticket-heading">Hogwarts Express</span><span class="ticket-subtitle">Passenger railway ticket</span><span class="ticket-rule"></span><span class="ticket-details"><span><small>Passengers</small><strong>Tara <i>&</i> Arash</strong></span><span><small>Destination</small><strong>Our Next Adventure</strong></span><span><small>Departure</small><strong>Our Next Movie Night</strong></span><span><small>Ticket class</small><strong>First Class Magic</strong></span></span><span class="ticket-bottom"><span>VALID UNTIL: <b>Always</b></span><span class="ticket-number">No. 000394</span></span></span><span class="ticket-stub"><svg aria-hidden="true"><use href="#crest"/></svg><small>Platform</small><span class="platform">9<sup>¾</sup></span><span class="stub-line"></span><span class="stub-label">Admit two</span><span class="stub-stars">✦ ✧ ✦</span></span><span class="holo" aria-hidden="true"></span></button>
+      <p class="interaction-hint ticket-hint">A little more magic, just a touch away.</p>
+      <div class="final-message" id="final-message" hidden><svg class="final-spark" aria-hidden="true"><use href="#spark"/></svg><p tabindex="-1" id="final-quote">Even magic is better<br>with the <em>right company.</em></p><span class="final-dedication">For Tara, from Arash</span></div>
+      <button class="replay" id="replay" type="button" hidden><span aria-hidden="true">↺</span> Open the magic again</button>
+    </section>
+  </main>
+  <footer><span class="footer-line"></span><span>Made of a little magic & a thought of you</span><span class="footer-line"></span></footer>
+</body>
+</html>
